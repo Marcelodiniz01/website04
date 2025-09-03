@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gerador de senhas seguras com múltiplas opções de personalização e indicador de força">
+    <title>CryptaPass</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <h1 class="title">CryptaPass</h1>
+            <p class="subtitle">Crie senhas fortes e personalizadas para proteger suas contas</p>
+        </header>
+
+        <section class="generator-section">
+            <form id="password-form" class="password-form" novalidate>
+                <fieldset class="form-group">
+                    <legend class="form-legend">Configurações da Senha</legend>
+                    
+                    <div class="input-group">
+                        <label for="password-length" class="input-label">
+                            Comprimento da senha: <span id="length-value">12</span>
+                        </label>
+                        <input 
+                            type="range" 
+                            id="password-length" 
+                            name="password-length"
+                            min="6" 
+                            max="32" 
+                            value="12"
+                            class="range-input"
+                            aria-describedby="length-help"
+                        >
+                        <small id="length-help" class="help-text">Entre 6 e 32 caracteres</small>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="uppercase" name="uppercase" checked>
+                            <label for="uppercase" class="checkbox-label">Letras maiúsculas (A-Z)</label>
+                        </div>
+                        
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="lowercase" name="lowercase" checked>
+                            <label for="lowercase" class="checkbox-label">Letras minúsculas (a-z)</label>
+                        </div>
+                        
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="numbers" name="numbers" checked>
+                            <label for="numbers" class="checkbox-label">Números (0-9)</label>
+                        </div>
+                        
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="symbols" name="symbols" checked>
+                            <label for="symbols" class="checkbox-label">Símbolos (!@#$%...)</label>
+                        </div>
+                        
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="exclude-ambiguous" name="exclude-ambiguous">
+                            <label for="exclude-ambiguous" class="checkbox-label">
+                                Excluir caracteres ambíguos (0, O, l, I, 1)
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <button type="submit" id="generate-btn" class="generate-btn">
+                    <span class="btn-text">Gerar Senha</span>
+                </button>
+            </form>
+        </section>
+
+        <section class="result-section" id="result-section" style="display: none;">
+            <div class="password-display">
+                <label for="generated-password" class="sr-only">Senha gerada</label>
+                <input 
+                    type="text" 
+                    id="generated-password" 
+                    class="password-output" 
+                    readonly 
+                    aria-describedby="strength-indicator"
+                >
+                <button id="copy-btn" class="copy-btn" aria-label="Copiar senha">
+                    Copiar
+                </button>
+            </div>
+
+            <div class="strength-indicator" id="strength-indicator">
+                <div class="strength-label">Força da senha:</div>
+                <div class="strength-bar">
+                    <div class="strength-fill" id="strength-fill"></div>
+                </div>
+                <div class="strength-text" id="strength-text">Média</div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="download-btn" class="action-btn">
+                    Baixar como .txt
+                </button>
+                <button id="regenerate-btn" class="action-btn">
+                    Gerar Nova
+                </button>
+            </div>
+        </section>
+
+        <div id="notification" class="notification" role="alert" aria-live="polite"></div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Gerador de Senhas Seguras. Desenvolvido com segurança em mente.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
